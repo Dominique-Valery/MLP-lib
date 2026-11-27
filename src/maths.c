@@ -2,7 +2,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <time.h>
-#include "maths.h"
+#include "../include/maths.h"
 
 double random(){
     double randomi = (double)rand() / RAND_MAX;

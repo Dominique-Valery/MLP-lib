@@ -1,0 +1,17 @@
+#ifndef MATHS_H
+#define MATHS_H
+
+double random();
+void remptab(double tableau[], int lignes, int colonnes);
+void printt(double tableau[], int lignes, int colonnes);
+void sigmoid(double *x, double z);
+void prodmatrix(double W[], double X[], double WX[], int lignes_W, int lignes_colonnes_X_W, int colonnes_X);
+void addition(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
+void soustraction(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
+void multiplication(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
+double relu(double x);
+void relumatrix(double tableau[], int i, int j);
+
+
+
+#endif

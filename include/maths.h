@@ -1,7 +1,7 @@
 #ifndef MATHS_H
 #define MATHS_H
 
-double random();
+double rando();
 void remptab(double tableau[], int lignes, int colonnes);
 void printt(double tableau[], int lignes, int colonnes);
 void sigmoid(double *x, double z);
@@ -10,7 +10,8 @@ void addition(double tableau1[], double tableau2[], double *x, int type_x, int l
 void soustraction(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
 void multiplication(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
 double relu(double x);
-void relumatrix(double tableau[], int i, int j);
+void leakyrelu(double tableau[], int i, int j);
+void sigmoidmatrix(double tableau1[], double tableau2[], int i, int j);
 
 
 

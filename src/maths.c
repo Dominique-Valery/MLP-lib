@@ -143,6 +143,6 @@ void leakyrelu(double tableau[], int i, int j){
 void sigmoidmatrix(double tableau1[], double tableau2[], int i, int j){
     int n = i * j;
     for (int a = 0; a < n; a++){
-        tableau2[a] = 1.0/(1.0 + exp(-(tableau1[a]));
+        tableau2[a] = 1.0/(1.0 + exp(-(tableau1[a])));
     }
 }

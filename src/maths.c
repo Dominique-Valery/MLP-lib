@@ -158,4 +158,6 @@ void transposee(double tableau[], int i, int j){
     for (int c = 0; c < n; c++){
         tableau[c] = tab[c];
     }
+
+    printf("desormais, les dimensions de la matrice passe de %d ", i, "* %d", j, "à %d ", j, "* %d", i);
 }

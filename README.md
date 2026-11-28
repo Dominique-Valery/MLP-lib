@@ -19,11 +19,14 @@ et des transposees (**transposee**)
 ## Avancement
 À terme, je projette d'elargir le potentiel de MLP-lib, en lui implementant des fonctions pour la visualition
 de dataset, la generation de dataset, simples et tres complexes, et finalement, pouvoir programmer en C comme l'on  programmerai en Python.
-Je dois moi mêmem le reconnaitre, il y'a des fonctions que je ne connais pas encore, dont on a probablement besoin, 
+Je dois moi même le reconnaitre, il y'a des fonctions que je ne connais pas encore, dont on a probablement besoin, 
 mais que je n'ai pas encore implementées parce que, je suis débutant, comme la gestion des erreurs, mais,
 progressivement, tout cela va se faire.
 La prochaine grande étape majeure est :
-- [ ] Faire tourner un perceptron.
+- [x] Faire tourner un perceptron.
+
+La conception du perceptron est achevée (vous pouvez consultez [ici](./tests/test3.c/)), la prochaine étape est : 
+- [ ] Construire un réseau à 3 neurones. 
 
 ## Quelques tests
 Ici, je ne vais pas trop m'atarder, mais, vous pouvez consultez les tests que j'ai mené dans le dossier tests du repo

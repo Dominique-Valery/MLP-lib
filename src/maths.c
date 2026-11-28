@@ -159,5 +159,38 @@ void transposee(double tableau[], int i, int j){
         tableau[c] = tab[c];
     }
 
-    printf("desormais, les dimensions de la matrice passe de %d * %d à %d * %d \n", i, j, j, i);
+    printf("Desormais, les dimensions de la matrice passe de %d * %d à %d * %d \n", i, j, j, i);
+}
+
+double logloss(double A, int y){
+    if (A < 1e-18){
+        A = 1e-18;
+        printf("A n'est pas dans l'intervalle, par consequent, nous travaillerons avec A = 1e-18\n");
+    }
+    else if (A > 1 - 1e-18){
+        A = 1 - 1e-18;
+        printf("A n'est pas dans l'intervalle, par consequent, nous utiliserons A = 1 - 1e-18\n");
+    }
+
+    return -((y * log(A)) + ((1 - y) * log(1 - A)));
+}
+
+double loglossmatrix(double A[], int y[], int lignes, int colonnes){
+    int m = lignes * colonnes;
+    double Log_partiel = 0.00000000;
+    double A_i;
+    for (int i = 0; i < m; i++){
+        if (A[i] < 1e-18){
+            A_i = 1e-18;
+        }
+        else if (A[i] > 1 - 1e-18){
+            A_i = 1 - 1e-18;
+        }
+        else {
+            A_i = A[i];
+        }
+
+        Log_partiel += -((y[i] * log(A_i)) + ((1 - y[i]) * log(1 - A_i)));
+    }
+    return Log_partiel/m;
 }

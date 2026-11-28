@@ -165,11 +165,11 @@ void transposee(double tableau[], double tableau_sortie[],  int i, int j){
 double logloss(double A, double y){
     if (A < 1e-14){
         A = 1e-14;
-        printf("A n'est pas dans l'intervalle, par consequent, nous travaillerons avec A = 1e-18\n");
+        printf("A n'est pas dans l'intervalle, par consequent, nous travaillerons avec A = 1e-14\n");
     }
     else if (A > 1 - 1e-14){
         A = 1 - 1e-14;
-        printf("A n'est pas dans l'intervalle, par consequent, nous utiliserons A = 1 - 1e-18\n");
+        printf("A n'est pas dans l'intervalle, par consequent, nous utiliserons A = 1 - 1e-14\n");
     }
 
     return -((y * log(A)) + ((1 - y) * log(1 - A)));

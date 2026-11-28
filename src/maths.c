@@ -146,3 +146,16 @@ void sigmoidmatrix(double tableau1[], double tableau2[], int i, int j){
         tableau2[a] = 1.0/(1.0 + exp(-(tableau1[a])));
     }
 }
+
+void transposee(double tableau[], int i, int j){
+    int n = i * j;
+    double tab[n];
+    for (int a = 0; a < i; a++){
+        for (int b = 0; b < j; b++){
+            tab[b * i + a] = tableau[a * j + b];
+         }
+    }
+    for (int c = 0; c < n; c++){
+        tableau[c] = tab[c];
+    }
+}

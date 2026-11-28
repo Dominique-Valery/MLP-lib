@@ -158,8 +158,6 @@ void transposee(double tableau[], double tableau_sortie[],  int i, int j){
     for (int c = 0; c < n; c++){
         tableau_sortie[c] = tab[c];
     }
-
-    printf("Desormais, les dimensions de la matrice passe de %d * %d à %d * %d dans la matrice de sortie\n", i, j, j, i);
 }
 
 double logloss(double A, double y){

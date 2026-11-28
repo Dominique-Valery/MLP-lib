@@ -4,7 +4,7 @@ Bonjour. Si vous etes ici, c'est que vous avez été interessez par ce projet; v
 
 ## Objectif
 MLP-lib est un projet de mon initiative pour permettre aux developpeurs en C, en particulier les debutants comme moi,
-de pouvoir realiser des travaux de machine-learning (d'où le nom *MLP-lib*) en C, de manière fluide, simple et efficace, peut importe leur système.
+de pouvoir realiser des travaux de machine-learning (d'où le nom *__MLP-lib__*) en C, de manière fluide, simple et efficace, peut importe leur système.
 Grâce à elle, il sera possible d'obtenir certaines fonctionnalités tres avancés et faciles de Numpy-Python, en C, 
 même si la difference technique est colossale. Vous pourrez notamment, remplir des matrices, fqire des operations sur les matrices,
 pouvoir effectuer des transposer, des sigmoides, etc…

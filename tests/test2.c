@@ -48,9 +48,10 @@ int main(void){
         19, 20, 21, 22, 23, 24,
         25, 26, 27, 28, 29, 30
     };
+   double XYZ_T[30];
    printt(XYZ, 5, 6);
    printf("XYZ avant \n");
-   transposee(XYZ, 5, 6);
-   printt(XYZ, 6, 5);
+   transposee(XYZ, XYZ_T, 5, 6);
+   printt(XYZ_T, 6, 5);
    printf("XYZ apres\n");
 }

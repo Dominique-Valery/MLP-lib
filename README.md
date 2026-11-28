@@ -25,7 +25,7 @@ progressivement, tout cela va se faire.
 La prochaine grande étape majeure est :
 - [x] Faire tourner un perceptron.
 
-La conception du perceptron est achevée (vous pouvez consultez [ici](./tests/test3.c/)), la prochaine étape est : 
+La conception du perceptron est achevée (vous pouvez consultez [ici](./tests/test3_first_perceptron.c/)), la prochaine étape est : 
 - [ ] Construire un réseau à 3 neurones. 
 
 ## Quelques tests

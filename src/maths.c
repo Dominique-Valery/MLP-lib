@@ -159,5 +159,5 @@ void transposee(double tableau[], int i, int j){
         tableau[c] = tab[c];
     }
 
-    printf("desormais, les dimensions de la matrice passe de %d * %d à %d * %d", i, j, i, j);
+    printf("desormais, les dimensions de la matrice passe de %d * %d à %d * %d \n", i, j, j, i);
 }

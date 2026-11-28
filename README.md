@@ -27,6 +27,7 @@ La prochaine grande étape majeure est :
 
 ## Quelques tests
 Ici, je ne vais pas trop m'atarder, mais, vous pouvez consultez les tests que j'ai mené dans le dossier tests du repo
+[Voici le lien vers les tests](./tests/)
 
 ## Compilation
 Pour compiler l'ensemble de la bibliothèque autour d'un projet test :

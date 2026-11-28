@@ -1,21 +1,21 @@
 #ifndef MATHS_H
 #define MATHS_H
 
-double rando();
+double rando(void);
 void remptab(double tableau[], int lignes, int colonnes);
 void printt(double tableau[], int lignes, int colonnes);
 void sigmoid(double *x, double z);
 void prodmatrix(double W[], double X[], double WX[], int lignes_W, int lignes_colonnes_X_W, int colonnes_X);
-void addition(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
-void soustraction(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
-void multiplication(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnnes_tableau);
+void addition(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnes_tableau);
+void soustraction(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnes_tableau);
+void multiplication(double tableau1[], double tableau2[], double *x, int type_x, int lignes_tableau, int colonnes_tableau);
 double relu(double x);
 void leakyrelu(double tableau[], int i, int j);
 void sigmoidmatrix(double tableau1[], double tableau2[], int i, int j);
 void transposee(double tableau[], double tableau_sortie[],  int i, int j);
 double logloss(double A, double y);
 double loglossmatrix(double A[], double y[], int lignes, int colonnes);
-
+double somme(double tableau[], int lignes, int colonnes);
 
 
 #endif

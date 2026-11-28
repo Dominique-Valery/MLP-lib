@@ -4,7 +4,7 @@
 #include <time.h>
 #include "../include/maths.h"
 
-double rando(){
+double rando(void){
     double randomi = (double)rand() / RAND_MAX;
     return randomi;
 }
@@ -193,4 +193,13 @@ double loglossmatrix(double A[], double y[], int lignes, int colonnes){
         Log_partiel += -((y[i] * log(A_i)) + ((1 - y[i]) * log(1 - A_i)));
     }
     return Log_partiel/m;
+}
+
+double somme(double tableau[], int lignes, int colonnes){
+    int m = lignes * colonnes;
+    int somme_partielle = 0;
+    for (int i = 0; i < m; i++){
+        somme_partielle += tableau[i];
+    }
+    return somme_partielle;
 }

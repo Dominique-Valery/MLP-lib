@@ -1,0 +1,40 @@
+#MLP-lib
+
+Bonjour. Si vous etes ici, c'est que vous avez interessez par ce projet; voici son but, son etat actuel, son avancement, et quelques realisations tests.
+
+##Objectif
+MLP-lib est un projet de mon initiative pour permettre aux developpeurs en C, en particulier les debutants comme moi,
+de pouvoir realiser des travaux de machine-learning (d'où le nom *MLP-lib*) en C, de manière fluide, simple et efficace, peut importe leur système.
+Grâce à elle, il sera possible d'obtenir certaines fonctionnalités tres avancés et faciles de Numpy-Python, en C, 
+même si la difference technique est colossale. Vous pourrez notamment, remplir des matrices, fqire des operations sur les matrices,
+pouvoir effectuer des transposer, des sigmoides, etc…
+
+##Etat actuel
+Actuellement, MLP-lib contient des fonctions pour afficher des matrices (**printt**), remplir des matrices (**remptab**),
+faire des additions, soustractions, multiplication, sur les matrices (**addition**, **soustraction**, **multiplication**),
+calculer des sigmoides, des leaky relu et des logloss (**sigmoid**, **sigmoidmatrix**, **relu**, **leakyrelu**, **logloss**, **loglossmatrix**) 
+et des transposees (**transposee**)
+
+ 
+##Avancement
+À terme, je projette d'elargir le potentiel de MLP-lib, en lui implementant des fonctions pour la visualition
+de dataset, la generation de dataset, simples et tres complexes, et finalement, pouvoir programmer en C comme l'on  programmerai en Python.
+Je dois moi mêmem le reconnaitre, il y'a des fonctions que je ne connais pas encore, dont on a probablement besoin, 
+mais que je n'ai pas encore implementées parce que, je suis débutant, comme la gestion des erreurs, mais,
+progressivement, tout cela va se faire.
+La prochaine grande étape majeure est :
+- [ ] Faire tourner un perceptron.
+
+##Quelques tests
+Ici, je ne vais pas trop m'atarder, mais, vous pouvez consultez les tests que j'ai mené dans le dossier tests du repo
+
+##Compilation
+Pour compiler l'ensemble de la bibliothèque autour d'un projet test :
+```bash
+gcc -Wall -Iinclude src/maths.c tests/test2.c -o build/test2 -lm
+```
+par exemple; et pour l'execution :
+```bash
+./build/test2
+```
+

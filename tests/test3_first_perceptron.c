@@ -26,18 +26,20 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, dou
     soustraction(b, b, db, 2, 1, 1);
 }
 
-void perceptron(double W[], double b[], double X[], double Z[], int n_entrees, int m, double learning_rate, double A[], double X_T[], double dW[], double db[]){
+void perceptron(double W[], double b[], double X[], double Z[], double Y[], int n_entrees, int m, double learning_rate, double A[], double X_T[], double dW[], double db[]){
     int a = 0;
     int n = 0;
     double Loss[10];
-    for (int i = 0, i <= 1000, i++){
+    for (int i = 0; i < 1000; i++){
        forward_propagation(W, X, b, Z, A, n_entrees, m);
        back_propagation(A, Y, dW, db, X_T, n_entrees, m);
        a++;
        if (a == 100){
-           n++;
            Loss[n] = loglossmatrix(A, Y, 1, m);
            a = 0;
+           n++;
+       }
+       update(W, b, dW, db, n_entrees, learning_rate);
      }
      printt(Loss, 1, 10);
 }
@@ -60,4 +62,12 @@ int main(void){
      remptab(W, 1, 2);
      remptab(b, 1, 1);
      double A[20];
-     
+     double Z[20];
+     double dW[2];
+     double db[1];
+
+     perceptron(W, b, X, Z, y, 2, 20, 0.01, A, X_T, dW, db);
+
+     return 0;
+
+}

@@ -197,7 +197,7 @@ double loglossmatrix(double A[], double y[], int lignes, int colonnes){
 
 double somme(double tableau[], int lignes, int colonnes){
     int m = lignes * colonnes;
-    int somme_partielle = 0;
+    double somme_partielle = 0;
     for (int i = 0; i < m; i++){
         somme_partielle += tableau[i];
     }

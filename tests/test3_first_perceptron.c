@@ -61,12 +61,17 @@ int main(void){
      double W[2], b[1];
      remptab(W, 1, 2);
      remptab(b, 1, 1);
+
+     printf("Les poids sont W1 = %f, W2 = %f et b = %f", W[0], W[1], b[0]);
+     
      double A[20];
      double Z[20];
      double dW[2];
      double db[1];
 
      perceptron(W, b, X, Z, y, 2, 20, 0.01, A, X_T, dW, db);
+
+     printf("Les nouveaux poids sont W1 = %f, W2 = %f et b = %f", W[0], W[1], b[0]);
 
      return 0;
 

@@ -29,19 +29,17 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, dou
 void perceptron(double W[], double b[], double X[], double Z[], double Y[], int n_entrees, int m, double learning_rate, double A[], double X_T[], double dW[], double db[]){
     int a = 0;
     int n = 0;
-    double Loss[10];
     for (int i = 0; i < 1000; i++){
        forward_propagation(W, X, b, Z, A, n_entrees, m);
        back_propagation(A, Y, dW, db, X_T, n_entrees, m);
        a++;
        if (a == 100){
-           Loss[n] = loglossmatrix(A, Y, 1, m);
+           printf("Iteration %d, Cout № %d = loglossmatrix(A, Y, 1, m);
            a = 0;
            n++;
        }
        update(W, b, dW, db, n_entrees, learning_rate);
      }
-     printt(Loss, 1, 10);
 }
 
 int main(void){

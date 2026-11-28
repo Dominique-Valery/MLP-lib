@@ -34,7 +34,7 @@ void perceptron(double W[], double b[], double X[], double Z[], double Y[], int 
        back_propagation(A, Y, dW, db, X_T, n_entrees, m);
        a++;
        if (a == 100){
-           printf("Iteration %d, Cout № %d = loglossmatrix(A, Y, 1, m);
+           printf("Iteration %d, Cout № %d = %f \n", i + 1, n + 1, loglossmatrix(A, Y, 1, m));
            a = 0;
            n++;
        }

@@ -12,7 +12,7 @@ void multiplication(double tableau1[], double tableau2[], double *x, int type_x,
 double relu(double x);
 void leakyrelu(double tableau[], int i, int j);
 void sigmoidmatrix(double tableau1[], double tableau2[], int i, int j);
-void transposee(double tableau[], int i, int j);
+void transposee(double tableau[], double tableau_sortie[],  int i, int j);
 double logloss(double A, double y);
 double loglossmatrix(double A[], double y[], int lignes, int colonnes);
 

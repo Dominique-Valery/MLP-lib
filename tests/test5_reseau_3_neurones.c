@@ -86,8 +86,7 @@ void mlp(double W1[], double X[], double Y[], double b1[], double Z1[], double A
 
 void accuracy(double W1[], double X[], double b1[], double Z1[], double A1[], double W2[], double b2[], double Z2[], double A2[], int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2, double Y[]){
      forward_propagation(W1, X, b1, Z1, A1, W2, b2, Z2, A2, n_entrees, m, n_neurones_couche1, n_neurones_couche2);
-     int a;
-     double b = 0;
+     int a, b = 0;
      for (int i = 0; i < m; i++){
           if (A2[i] >= 0.5){
                a = 1;
@@ -100,7 +99,7 @@ void accuracy(double W1[], double X[], double b1[], double Z1[], double A1[], do
                b++;
           }
      }
-     printf("la précision du reseau sur ce dataset est de %f % \n", (((double)b / m) * 100));
+     printf("la précision du reseau sur ce dataset est de %f %% \n", (((double)b / m) * 100));
 }
 
 int main(void){

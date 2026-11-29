@@ -65,7 +65,7 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, int
      soustraction(b, b, db, 2, n_neurones, 1);
 }
 
-void mlp(double W1[], double X[], double Y[], double b1[], double Z1, double A1[], double W2[], double b2[], double Z2[], double A2[], double dW1[], double db1[], double dW2[], double db2[], double X_T, int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2, double learning_rate, int n_iter){
+void mlp(double W1[], double X[], double Y[], double b1[], double Z1[], double A1[], double W2[], double b2[], double Z2[], double A2[], double dW1[], double db1[], double dW2[], double db2[], double X_T[], int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2, double learning_rate, int n_iter){
      int a = 0;
      int n = 0;
      for (int i = 0; i < n_iter; i++){
@@ -80,12 +80,15 @@ void mlp(double W1[], double X[], double Y[], double b1[], double Z1, double A1[
           update(W1, b1, dW1, db1, n_entrees, n_neurones_couche1, learning_rate);
           update(W2, b2, dW2, db2, n_neurones_couche1, n_neurones_couche2, learning_rate);
      }
-     printf("Après %d, le coût final est %f", n_iter, loglossmatrix(A2, Y, 1, m));
+     printf("Après %d, le coût final est %f\n", n_iter, loglossmatrix(A2, Y, 1, m));
 }
 
 int main(void){
      double X[200] = {7.2, 2.8, 3.6, 1.1, 7.9, 2.8, 1.5, 8.3, 1.6, 8.2, 1.8, 8.0, 2.9, 2.3, 7.1, 7.9, 8.4, 0.9, 2.7, 2.9, 8.7, 7.3, 7.4, 7.8, 7.4, 8.5, 3.2, 7.3, 8.6, 7.5, 1.1, 3.0, 3.5, 6.2, 1.0, 8.2, 7.8, 1.7, 2.4, 6.9, 2.2, 3.0, 7.4, 8.1, 1.9, 7.3, 6.4, 1.8, 3.1, 7.9, 6.9, 7.5, 6.6, 7.0, 8.1, 3.6, 7.6, 7.4, 1.4, 8.0, 2.4, 8.0, 2.5, 1.7, 1.7, 2.7, 6.9, 7.6, 7.5, 7.2, 7.0, 2.8, 0.9, 3.7, 2.1, 2.3, 2.6, 7.3, 1.7, 8.4, 8.1, 2.7, 2.0, 2.8, 2.4, 7.2, 7.9, 1.6, 1.4, 1.7, 7.2, 6.9, 8.1, 1.9, 2.6, 7.7, 4.2, 3.0, 1.9, 7.1, 2.4, 3.7, 7.1, 3.8, 8.6, 2.0, 7.1, 2.3, 5.1, 7.8, 2.5, 7.4, 2.4, 7.5, 6.7, 1.8, 2.0, 6.3, 8.1, 1.8, 1.5, 8.6, 1.9, 3.4, 7.7, 8.2, 7.5, 1.3, 6.5, 7.5, 1.2, 2.7, 6.8, 8.3, 7.2, 2.9, 2.9, 7.6, 3.2, 2.8, 3.2, 3.0, 2.7, 7.4, 2.9, 7.2, 7.4, 7.8, 8.9, 2.3, 7.0, 3.0, 1.6, 2.8, 1.1, 8.1, 2.0, 1.7, 2.4, 8.2, 8.6, 2.8, 1.9, 2.3, 3.5, 3.3, 7.6, 6.7, 7.1, 6.8, 3.2, 6.9, 6.7, 3.3, 8.0, 3.2, 2.3, 8.3, 7.4, 6.1, 8.3, 2.0, 6.3, 8.1, 6.8, 2.4, 7.3, 3.3, 7.7, 7.1, 3.7, 7.4, 2.4, 6.5, 3.8, 6.8, 3.5, 8.5, 1.6, 2.7};
      double Y[100] = {1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1};
+     for (int i = 0; i < 200; i++){ 
+          X[i] = ((X[i] - 5) / 2.5);
+     }
      double X_T[200];
      transposee(X, X_T, 2, 100);
      double W1[4], b1[2];

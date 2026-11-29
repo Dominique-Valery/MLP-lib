@@ -65,7 +65,7 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, int
      soustraction(b, b, db, 2, n_neurones, 1);
 }
 
-void mlp(double W1[], double X[], double Y[], double b1[], double Z1, double A1[], double W2[], double b2[], double Z2[], double A2[], double dW1[], double db1[], double dW2[], double db2[], double X_T, int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2){
+void mlp(double W1[], double X[], double Y[], double b1[], double Z1, double A1[], double W2[], double b2[], double Z2[], double A2[], double dW1[], double db1[], double dW2[], double db2[], double X_T, int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2, double learning_rate, int n_iter){
      int a = 0;
      int n = 0;
      for (int i = 0; i < n_iter; i++){
@@ -107,7 +107,7 @@ int main(void){
      double Z2[100];
      double dW2[2], db2[1];
 
-     mlp(W1, X, Y, b1, Z1, A1, W2, b2, Z2, A2, dW1, db1, dW2, db2, X_T, 2, 100, 2, 1);
+     mlp(W1, X, Y, b1, Z1, A1, W2, b2, Z2, A2, dW1, db1, dW2, db2, X_T, 2, 100, 2, 1, 0.1, 8000);
 
      /*Claude, est-ce que le code est bon ?*/
 

@@ -13,7 +13,7 @@ pouvoir effectuer des transposer, des sigmoides, etc…
 Actuellement, MLP-lib contient des fonctions pour afficher des matrices (**printt**), remplir des matrices (**remptab**),
 faire des additions, soustractions, multiplication, sur les matrices (**addition**, **soustraction**, **multiplication**),
 calculer des sigmoides, des leaky relu et des logloss (**sigmoid**, **sigmoidmatrix**, **relu**, **leakyrelu**, **logloss**, **loglossmatrix**) 
-et des transposees (**transposee**)
+et des transposees (**transposee**). *Desormais, la bibliothèque peit faire tourner un perceptron, et elle est desormais doté d'une fonction pour pour sommer les elements d'un tableau (**somme**).
 
  
 ## Avancement

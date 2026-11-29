@@ -108,7 +108,7 @@ int main(void){
      double Z2[100];
      double dW2[2], db2[1];
 
-     mlp(W1, X, Y, b1, Z1, A1, W2, b2, Z2, A2, dW1, db1, dW2, db2, X_T, 2, 100, 2, 1, 0.1, 8000);
+     mlp(W1, X, Y, b1, Z1, A1, W2, b2, Z2, A2, dW1, db1, dW2, db2, X_T, 2, 100, 15, 1, 0.1, 8000);
 
      /*Claude, est-ce que le code est bon ?*/
 

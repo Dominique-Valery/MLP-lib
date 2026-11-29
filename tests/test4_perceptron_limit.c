@@ -14,7 +14,7 @@ void back_propagation(double A[], double Y[], double dW[], double db[], double X
      double dZ[n_neurones * m];
      soustraction(dZ, A, Y, 2, n_neurones, m);
      prodmatrix(dZ, X_T, dW, n_neurones, m, n_entrees);
-     multiplication(dW, dW, &(double){1/m}, 0, n_neurones, n_entrees);
+     multiplication(dW, dW, &(double){1.00/m}, 0, n_neurones, n_entrees);
 
      for (int i = 0; i < n_neurones; i++){
 
@@ -33,7 +33,7 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, int
      multiplication(dW, dW, &learning_rate, 0, n_neurones, n_entrees);
      soustraction(W, W, dW, 2, n_neurones, n_entrees);
 
-     multiplication(db, db, &learning_rate, 0, n_neurones, n_entrees);
+     multiplication(db, db, &learning_rate, 0, n_neurones, 1);
      soustraction(b, b, db, 2, n_neurones, 1);
 }
 
@@ -49,7 +49,7 @@ void perceptron(double W[], double b[], double X[], double Z[], double Y[], doub
                a = 0;
                n++;
           }
-          update(W, b, dW, db, n_entrees, learning_rate);
+          update(W, b, dW, db, n_entrees,n_neurones, learning_rate);
      }
      printf("Après %d, le coût final est %f", n_iter, loglossmatrix(A, Y, 1, m));
 }
@@ -69,7 +69,7 @@ int main(void){
      double Z[100];
      double dW[2], db[1];
 
-     perceptron(W, b, X, Z, Y, X_T, 8000, 2, 100, 1, 0.05);
+     perceptron(W, b, X, Z, Y, X_T, A, db, dW, 8000, 2, 100, 1, 0.05);
 
      /*Claude, est-ce que le code est bon ?*/
 

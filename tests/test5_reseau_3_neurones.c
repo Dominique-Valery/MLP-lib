@@ -99,7 +99,7 @@ void accuracy(double W1[], double X[], double b1[], double Z1[], double A1[], do
                b++;
           }
      }
-     printf("la précision du reseau sur ce dataset est de %f %% \n", (((double)b / m) * 100));
+     printf("la précision du reseau sur ce dataset est de %.1f%%\n", (((double)b / m) * 100));
 }
 
 int main(void){

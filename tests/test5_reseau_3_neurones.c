@@ -65,21 +65,22 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, int
      soustraction(b, b, db, 2, n_neurones, 1);
 }
 
-void perceptron(double W[], double b[], double X[], double Z[], double Y[], double X_T[], double A[], double db[], double dW[], int n_iter, int n_entrees, int m, int n_neurones, double learning_rate){
+void mlp(double W1[], double X[], double Y[], double b1[], double Z1, double A1[], double W2[], double b2[], double Z2[], double A2[], double dW1[], double db1[], double dW2[], double db2[], double X_T, int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2){
      int a = 0;
      int n = 0;
      for (int i = 0; i < n_iter; i++){
-          forward_propagation(W, X, b, Z, A, n_entrees, m, n_neurones);
-          back_propagation(A, Y, dW, db, X_T, n_entrees, m, n_neurones);
+          forward_propagation(W1, X, b1, Z1, A1, W2, b2, Z2, A2, n_entrees, m, n_neurones_couche1, n_neurones_couche2);
+          back_propagation(A1, Y, dW1, db1, W2, A2, dW2, db2, X_T, n_entrees, m, n_neurones_couche1, n_neurones_couche2);
           a++;
           if (a == 100){
-               printf("Iteration %d, Coût N° %d = %f \n", i + 1, n + 1, loglossmatrix(A, Y, 1, m));
+               printf("Iteration %d, Coût N° %d = %f \n", i + 1, n + 1, loglossmatrix(A2, Y, 1, m));
                a = 0;
                n++;
           }
-          update(W, b, dW, db, n_entrees,n_neurones, learning_rate);
+          update(W1, b1, dW1, db1, n_entrees, n_neurones_couche1, learning_rate);
+          update(W2, b2, dW2, db2, n_neurones_couche1, n_neurones_couche2, learning_rate);
      }
-     printf("Après %d, le coût final est %f", n_iter, loglossmatrix(A, Y, 1, m));
+     printf("Après %d, le coût final est %f", n_iter, loglossmatrix(A2, Y, 1, m));
 }
 
 int main(void){
@@ -87,17 +88,26 @@ int main(void){
      double Y[100] = {1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1};
      double X_T[200];
      transposee(X, X_T, 2, 100);
-     double W[2], b[1];
-     remptab(W, 1, 2);
-     remptab(b, 1, 1);
+     double W1[4], b1[2];
+     remptab(W1, 2, 2);
+     remptab(b1, 2, 1);
+     double W2[2], b2[1];
+     remptab(W2, 1, 2);
+     remptab(b2, 1, 1);
 
-     printf("Les poids sont W1 = %f, W2 = %f, et b = %f \n", W[0], W[1], b[0]);
+     printf("Les poids sont W111 = %f, W112 = %f, W121 = %f , W122 = %f et b11 = %f et b12 = %f, et W21 = %f, W22 = %f et b2 = %f  \n", W1[0], W1[1], W1[2], W1[3], b1[0], b1[1], W2[0], W2[1], b2[0]);
+     for (int i = 0; i < 200; i++){
+          X[i] = ((X[i] - 5) / 2.5);
+     }
 
-     double A[100];
-     double Z[100];
-     double dW[2], db[1];
+     double A1[200];
+     double Z1[200];
+     double dW1[4], db1[2];
+     double A2[100];
+     double Z2[100];
+     double dW2[2], db2[1];
 
-     perceptron(W, b, X, Z, Y, X_T, A, db, dW, 8000, 2, 100, 1, 0.05);
+     mlp(W1, X, Y, b1, Z1, A1, W2, b2, Z2, A2, dW1, db1, dW2, db2, X_T, 2, 100, 2, 1);
 
      /*Claude, est-ce que le code est bon ?*/
 

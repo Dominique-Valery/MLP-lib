@@ -1,0 +1,101 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "../include/maths.h"
+
+
+void forward_propagation(double W1[], double X[], double b1[], double Z1[], double A1[],double W2[], double b2[], double Z2[], double A2[], int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2){
+     /*Couche 1*/
+
+     double W1X[n_neurones_couche1 * m];
+     prodmatrix(W1, X, W1X, n_neurones_couche1, n_entrees, m);
+     addition(Z1, W1X, b1, 1, n_neurones_couche1, m);
+     sigmoidmatrix(Z1, A1, n_neurones_couche1, m);
+
+     /*Deuxieme couche*/
+
+     double W2A1[n_neurones_couche2 * m];
+     prodmatrix(W2, A1, W2A1, n_neurones_couche2, n_neurones_couche1, m);
+     addition(Z2, W2A1, b2, 1, n_neurones_couche2, m);
+     sigmoidmatrix(Z2, A2, n_neurones_couche2, m);
+}
+
+void back_propagation(double A1[], double Y[], double dW1[], double db1[], double W2[], double A2[], double dW2[], double db2[], double X_T[], int n_entrees, int m, int n_neurones){
+     double dZ2[n_neurones_couche2 * m];
+     double A2_T[m * n_neurones_couche2];
+     double A1_T[m * n_neurones_couche1];
+     transposee(A2, A2_T, n_neurones_couche2, m);
+     transposee(A1, A1_T, n_neurones_couche1, m);
+     soustraction(dZ2, A2, Y, 2, n_neurones_couche2, m);
+     prodmatrix(dZ2, A1_T, dW2, n_neurones2, m, n_neurones_couche1);
+     multiplication(dW2, dW2, &(double){1.00/m}, 0, n_neurones_couche2, n_neurones_couche1);
+
+     for (int i = 0; i < n_neurones_couche1; i++){
+
+          db2[i] = 0;
+          
+          for (int j = 0; j < m; j++){
+          
+               db2[i] += dZ2[i * m + j]; 
+          }
+
+          db2[i] /= m;
+     }
+
+     double dZ1[n_neurones_couche1 * m];
+     double dW2Z2[n_neurones_couche1 * m];
+     double W2_T[n_neurones_couche1 * n_neurones_couche2];
+     transposee(W2, W2_T, n_neurones_couche2, n_neurones_couche1);
+     prodmatrix(W2_T, dZ2, dW2Z2, n_neurones_couche1, n_neurones_couche2, m);
+     dsigmoidmatrix(A1, dZ1, n_neurones_couche1, m);
+     multiplication(dZ1, dW2Z2, dZ1, 2, n_neurones_couche1, m);
+     prodmatrix(dZ1, X_T, dW1, n_neurones_couche1, n_entrees);
+     multiplication(
+}
+
+void update(double W[], double b[], double dW[], double db[], int n_entrees, int n_neurones, double learning_rate){
+     multiplication(dW, dW, &learning_rate, 0, n_neurones, n_entrees);
+     soustraction(W, W, dW, 2, n_neurones, n_entrees);
+
+     multiplication(db, db, &learning_rate, 0, n_neurones, 1);
+     soustraction(b, b, db, 2, n_neurones, 1);
+}
+
+void perceptron(double W[], double b[], double X[], double Z[], double Y[], double X_T[], double A[], double db[], double dW[], int n_iter, int n_entrees, int m, int n_neurones, double learning_rate){
+     int a = 0;
+     int n = 0;
+     for (int i = 0; i < n_iter; i++){
+          forward_propagation(W, X, b, Z, A, n_entrees, m, n_neurones);
+          back_propagation(A, Y, dW, db, X_T, n_entrees, m, n_neurones);
+          a++;
+          if (a == 100){
+               printf("Iteration %d, Coût N° %d = %f \n", i + 1, n + 1, loglossmatrix(A, Y, 1, m));
+               a = 0;
+               n++;
+          }
+          update(W, b, dW, db, n_entrees,n_neurones, learning_rate);
+     }
+     printf("Après %d, le coût final est %f", n_iter, loglossmatrix(A, Y, 1, m));
+}
+
+int main(void){
+     double X[200] = {7.2, 2.8, 3.6, 1.1, 7.9, 2.8, 1.5, 8.3, 1.6, 8.2, 1.8, 8.0, 2.9, 2.3, 7.1, 7.9, 8.4, 0.9, 2.7, 2.9, 8.7, 7.3, 7.4, 7.8, 7.4, 8.5, 3.2, 7.3, 8.6, 7.5, 1.1, 3.0, 3.5, 6.2, 1.0, 8.2, 7.8, 1.7, 2.4, 6.9, 2.2, 3.0, 7.4, 8.1, 1.9, 7.3, 6.4, 1.8, 3.1, 7.9, 6.9, 7.5, 6.6, 7.0, 8.1, 3.6, 7.6, 7.4, 1.4, 8.0, 2.4, 8.0, 2.5, 1.7, 1.7, 2.7, 6.9, 7.6, 7.5, 7.2, 7.0, 2.8, 0.9, 3.7, 2.1, 2.3, 2.6, 7.3, 1.7, 8.4, 8.1, 2.7, 2.0, 2.8, 2.4, 7.2, 7.9, 1.6, 1.4, 1.7, 7.2, 6.9, 8.1, 1.9, 2.6, 7.7, 4.2, 3.0, 1.9, 7.1, 2.4, 3.7, 7.1, 3.8, 8.6, 2.0, 7.1, 2.3, 5.1, 7.8, 2.5, 7.4, 2.4, 7.5, 6.7, 1.8, 2.0, 6.3, 8.1, 1.8, 1.5, 8.6, 1.9, 3.4, 7.7, 8.2, 7.5, 1.3, 6.5, 7.5, 1.2, 2.7, 6.8, 8.3, 7.2, 2.9, 2.9, 7.6, 3.2, 2.8, 3.2, 3.0, 2.7, 7.4, 2.9, 7.2, 7.4, 7.8, 8.9, 2.3, 7.0, 3.0, 1.6, 2.8, 1.1, 8.1, 2.0, 1.7, 2.4, 8.2, 8.6, 2.8, 1.9, 2.3, 3.5, 3.3, 7.6, 6.7, 7.1, 6.8, 3.2, 6.9, 6.7, 3.3, 8.0, 3.2, 2.3, 8.3, 7.4, 6.1, 8.3, 2.0, 6.3, 8.1, 6.8, 2.4, 7.3, 3.3, 7.7, 7.1, 3.7, 7.4, 2.4, 6.5, 3.8, 6.8, 3.5, 8.5, 1.6, 2.7};
+     double Y[100] = {1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1};
+     double X_T[200];
+     transposee(X, X_T, 2, 100);
+     double W[2], b[1];
+     remptab(W, 1, 2);
+     remptab(b, 1, 1);
+
+     printf("Les poids sont W1 = %f, W2 = %f, et b = %f \n", W[0], W[1], b[0]);
+
+     double A[100];
+     double Z[100];
+     double dW[2], db[1];
+
+     perceptron(W, b, X, Z, Y, X_T, A, db, dW, 8000, 2, 100, 1, 0.05);
+
+     /*Claude, est-ce que le code est bon ?*/
+
+     return 0;
+
+}

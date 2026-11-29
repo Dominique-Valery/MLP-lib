@@ -201,3 +201,10 @@ double somme(double tableau[], int lignes, int colonnes){
     }
     return somme_partielle;
 }
+
+void dsigmoidmatrix(double A[], double retour[], int lignes, int colonnes){
+    double dA[] = lignes * colonnes;
+    multiplication(dA, A, &(double){-1.0}, 0, lignes, colonnes);
+    addition(dA, dA, &(double){1.0}, 0, lignes, colonnes);
+    mutiplication(retour, A, dA, 2, lignes, colonnes);
+}

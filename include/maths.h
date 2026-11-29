@@ -16,6 +16,7 @@ void transposee(double tableau[], double tableau_sortie[],  int i, int j);
 double logloss(double A, double y);
 double loglossmatrix(double A[], double y[], int lignes, int colonnes);
 double somme(double tableau[], int lignes, int colonnes);
+void dsigmoidmatrix(double A[], double retour[], int lignes, int colonnes);
 
 
 #endif

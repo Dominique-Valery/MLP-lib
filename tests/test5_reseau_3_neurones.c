@@ -19,17 +19,15 @@ void forward_propagation(double W1[], double X[], double b1[], double Z1[], doub
      sigmoidmatrix(Z2, A2, n_neurones_couche2, m);
 }
 
-void back_propagation(double A1[], double Y[], double dW1[], double db1[], double W2[], double A2[], double dW2[], double db2[], double X_T[], int n_entrees, int m, int n_neurones){
+void back_propagation(double A1[], double Y[], double dW1[], double db1[], double W2[], double A2[], double dW2[], double db2[], double X_T[], int n_entrees, int m, int n_neurones_couche1, int neurones_couche2){
      double dZ2[n_neurones_couche2 * m];
-     double A2_T[m * n_neurones_couche2];
      double A1_T[m * n_neurones_couche1];
-     transposee(A2, A2_T, n_neurones_couche2, m);
      transposee(A1, A1_T, n_neurones_couche1, m);
      soustraction(dZ2, A2, Y, 2, n_neurones_couche2, m);
-     prodmatrix(dZ2, A1_T, dW2, n_neurones2, m, n_neurones_couche1);
+     prodmatrix(dZ2, A1_T, dW2, n_neurones_couche2, m, n_neurones_couche1);
      multiplication(dW2, dW2, &(double){1.00/m}, 0, n_neurones_couche2, n_neurones_couche1);
 
-     for (int i = 0; i < n_neurones_couche1; i++){
+     for (int i = 0; i < n_neurones_couche2; i++){
 
           db2[i] = 0;
           
@@ -48,8 +46,15 @@ void back_propagation(double A1[], double Y[], double dW1[], double db1[], doubl
      prodmatrix(W2_T, dZ2, dW2Z2, n_neurones_couche1, n_neurones_couche2, m);
      dsigmoidmatrix(A1, dZ1, n_neurones_couche1, m);
      multiplication(dZ1, dW2Z2, dZ1, 2, n_neurones_couche1, m);
-     prodmatrix(dZ1, X_T, dW1, n_neurones_couche1, n_entrees);
-     multiplication(
+     prodmatrix(dZ1, X_T, dW1, n_neurones_couche1, m, n_entrees);
+     multiplication(dW1, dW1, &(double){1.00/m}, 0, n_neurones_couche1, n_entrees);
+
+     for (int i = 0; i < n_neurones_couche1; i++){
+
+          db1[i] = 0;
+          db1[i] = somme(&dZ[i * m], 1, m);
+          db1[i] /= m;
+     }
 }
 
 void update(double W[], double b[], double dW[], double db[], int n_entrees, int n_neurones, double learning_rate){

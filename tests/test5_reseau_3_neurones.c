@@ -19,7 +19,7 @@ void forward_propagation(double W1[], double X[], double b1[], double Z1[], doub
      sigmoidmatrix(Z2, A2, n_neurones_couche2, m);
 }
 
-void back_propagation(double A1[], double Y[], double dW1[], double db1[], double W2[], double A2[], double dW2[], double db2[], double X_T[], int n_entrees, int m, int n_neurones_couche1, int neurones_couche2){
+void back_propagation(double A1[], double Y[], double dW1[], double db1[], double W2[], double A2[], double dW2[], double db2[], double X_T[], int n_entrees, int m, int n_neurones_couche1, int n_neurones_couche2){
      double dZ2[n_neurones_couche2 * m];
      double A1_T[m * n_neurones_couche1];
      transposee(A1, A1_T, n_neurones_couche1, m);
@@ -52,7 +52,7 @@ void back_propagation(double A1[], double Y[], double dW1[], double db1[], doubl
      for (int i = 0; i < n_neurones_couche1; i++){
 
           db1[i] = 0;
-          db1[i] = somme(&dZ[i * m], 1, m);
+          db1[i] = somme(&dZ1[i * m], 1, m);
           db1[i] /= m;
      }
 }

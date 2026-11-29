@@ -14,7 +14,7 @@ Actuellement, MLP-lib contient des fonctions pour afficher des matrices (**print
 faire des additions, soustractions, multiplication, sur les matrices (**addition**, **soustraction**, **multiplication**),
 calculer des sigmoides, des leaky relu et des logloss (**sigmoid**, **sigmoidmatrix**, **relu**, **leakyrelu**, **logloss**, **loglossmatrix**) 
 et des transposees (**transposee**). *Desormais, la bibliothèque peit faire tourner un perceptron, et elle est desormais doté d'une fonction pour pour sommer les elements d'un tableau (**somme**)*.
-*Maintenat, la bibliothèque a suffisamment de fonction pour faire tourner un MLP 2 couches, [vous pouvez consulter ici](./tests/test5_reseau_3_neurones.c).
+*Maintenat, la bibliothèque a suffisamment de fonction pour faire tourner un MLP 2 couches, [vous pouvez consulter ici](./tests/test5_reseau_3_neurones.c).*
 
  
 ## Avancement
@@ -31,7 +31,7 @@ La conception du perceptron est achevée (vous pouvez consultez [ici](./tests/te
 - [x] Construire un MLP deux couches (ça été fait directement dans le meme fichier que le reseau 3 neurones)
 
 La prochaine étape :
-- [x] Construire un MLP profond
+- [ ] Construire un MLP profond
 
 ## Quelques tests
 Ici, je ne vais pas trop m'atarder, mais, vous pouvez consultez les tests que j'ai mené dans le dossier tests du repo

@@ -92,21 +92,21 @@ int main(void){
      }
      double X_T[200];
      transposee(X, X_T, 2, 100);
-     double W1[4], b1[2];
-     remptab(W1, 2, 2);
-     remptab(b1, 2, 1);
-     double W2[2], b2[1];
-     remptab(W2, 1, 2);
+     double W1[30], b1[15];
+     remptab(W1, 15, 2);
+     remptab(b1, 15, 1);
+     double W2[15], b2[1];
+     remptab(W2, 1, 15);
      remptab(b2, 1, 1);
 
      printf("Les poids sont W111 = %f, W112 = %f, W121 = %f , W122 = %f et b11 = %f et b12 = %f, et W21 = %f, W22 = %f et b2 = %f  \n", W1[0], W1[1], W1[2], W1[3], b1[0], b1[1], W2[0], W2[1], b2[0]);
 
-     double A1[200];
-     double Z1[200];
-     double dW1[4], db1[2];
+     double A1[1500];
+     double Z1[1500];
+     double dW1[30], db1[15];
      double A2[100];
      double Z2[100];
-     double dW2[2], db2[1];
+     double dW2[15], db2[1];
 
      mlp(W1, X, Y, b1, Z1, A1, W2, b2, Z2, A2, dW1, db1, dW2, db2, X_T, 2, 100, 15, 1, 0.1, 8000);
 

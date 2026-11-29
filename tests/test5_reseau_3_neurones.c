@@ -89,7 +89,7 @@ void accuracy(double W1[], double X[], double b1[], double Z1[], double A1[], do
      int a;
      double b = 0;
      for (int i = 0; i < m; i++){
-          if (A[i] >= 0.5){
+          if (A2[i] >= 0.5){
                a = 1;
           }
           else {
@@ -100,7 +100,7 @@ void accuracy(double W1[], double X[], double b1[], double Z1[], double A1[], do
                b++;
           }
      }
-     printf("la précision du reseau sur ce dataset est de %f%\n", (((double)b / m) * 100));
+     printf("la précision du reseau sur ce dataset est de %f % \n", (((double)b / m) * 100));
 }
 
 int main(void){

@@ -65,7 +65,7 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
                pointeur = network[i - 1].A;
           }
 
-          prodmatrix(network[i].W, *pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
+          prodmatrix(network[i].W, pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
           addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
           sigmoidmatrix(network[i].Z, network[i].A, network[i].n_neurones, m);
      }

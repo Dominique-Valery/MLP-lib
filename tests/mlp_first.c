@@ -13,3 +13,23 @@ typedef struct {
      int n_entrees;
      int n_neurones;
 } Couche;
+
+Couche create_couche(int n_entrees, int n_neurones, int m){
+     Couche couche;
+     couche.n_entrees = n_entrees;
+     couche.n_neurones = n_neurones;
+     couche.W = malloc((n_neurones * n_entrees) * sizeof(double));
+     couche.b = malloc(n_neurones * sizeof(double));
+     couche.dW = malloc((n_neurones * n_entrees) * sizeof(double));
+     couche.db = malloc(n_neurones * sizeof(double));
+     couche.Z = malloc((n_neurones * m) * sizeof(double));
+     couche.A = malloc((n_neurones * m) * sizeof(double));
+     couche.dZ = malloc((n_neurones * m) * sizeof(double));
+
+     remptab(couche.W, n_neurones, n_entrees);
+     remptab(couche.b, n_neurones, 1);
+
+     return couche;
+}
+
+

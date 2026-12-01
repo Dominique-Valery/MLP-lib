@@ -59,10 +59,10 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
      double *pointeur;
      for (int i = 0; i < n_couches; i++){
           if (i == 0){
-               *pointeur = X;
+               pointeur = X;
           }
           else {
-               *pointeur = network[i - 1].A;
+               pointeur = network[i - 1].A;
           }
 
           prodmatrix(network[i].W, *pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);

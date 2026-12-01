@@ -55,6 +55,22 @@ void liberer_couche_matrix(Couche couche[], int taille){
      }
 }
 
+void forward_propagation(Couche network[], int n_couches, double X[], int m){
+     double *pointeur;
+     for (int i = 0; i < n_couches; i++){
+          if (i == 0){
+               *pointeur = X;
+          }
+          else {
+               *pointeur = network[i - 1].A;
+          }
+
+          prodmatrix(network[i].W, *pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
+          addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
+          sigmoidmatrix(network[i].Z, network[i].A, network[i].n_neurones, m);
+     }
+}
+
 int main(void){
 
      int m = 100;

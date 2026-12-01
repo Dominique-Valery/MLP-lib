@@ -50,6 +50,9 @@ int main(void){
      printt(couche1.W, 8, 9);
      printf("Couche b de couche1 :\n");
      printt(couche1.b, 8, 1);
+
+     libere_couche(couche1);
+     
      return 0;
 }
 

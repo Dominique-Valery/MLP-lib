@@ -45,7 +45,7 @@ void liberer_couche(Couche couche){
 int main(void){
 
      Couche couche1;
-     couche 1 = create_couche(9, 8, 100);
+     couche1 = create_couche(9, 8, 100);
      printf("Couche W de couche1 :\n");
      printt(couche1.W, 8, 9);
      printf("Couche b de couche1 :\n");

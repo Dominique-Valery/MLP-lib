@@ -32,4 +32,14 @@ Couche create_couche(int n_entrees, int n_neurones, int m){
      return couche;
 }
 
+void liberer_couche(Couche couche){
+     free(couche.W);
+     free(couche.A);
+     free(couche.Z);
+     free(couche.b);
+     free(couche.dW);
+     free(couche.db);
+     free(couche.dZ);
+}
+
 

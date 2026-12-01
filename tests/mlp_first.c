@@ -46,7 +46,10 @@ int main(void){
 
      Couche couche1;
      create_couche(9, 8, 100);
-     printf("Couche W de couche1 : %f et b de couche1 : %f", printt(couche1.W, 8, 9), printt(couche1.b, 8, 1));
+     printf("Couche W de couche1 :\n");
+     printt(couche1.W, 8, 9);
+     printf("Couche b de couche1 :\n");
+     printt(couche1.b, 8, 1);
      return 0;
 }
 

@@ -42,10 +42,10 @@ void liberer_couche(Couche couche){
      free(couche.dZ);
 }
 
-void rempcouche(Couche network[], int n_couches, double reference[], int m){
+void rempcouche(Couche network[], int n_couches, int reference[], int m){
 
      for (int i = 0; i < n_couches; i++){
-          network[i] = couche(reference[i + 1], reference[i], m);
+          network[i] = create_couche(reference[i], reference[i + 1], m);
      }
 }
 
@@ -54,7 +54,8 @@ int main(void){
      int m = 100;
      int architecture[] = {2, 4, 6, 6, 5, 2, 1};
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
-     Couche mlp[n_couches] = rempcouche(mlp, n_couches, architecture, m);
+     Couche mlp[n_couches];
+     rempcouche(mlp, n_couches, architecture, m);
      return 0;
 }
 

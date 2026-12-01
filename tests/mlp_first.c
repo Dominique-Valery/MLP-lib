@@ -51,7 +51,7 @@ int main(void){
      printf("Couche b de couche1 :\n");
      printt(couche1.b, 8, 1);
 
-     libere_couche(couche1);
+     liberer_couche(couche1);
      
      return 0;
 }

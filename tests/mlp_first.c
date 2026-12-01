@@ -7,4 +7,9 @@ typedef struct {
      double *b;
      double *Z;
      double *A;
-}Couche
+     double *dZ;
+     double *dW;
+     double *db;
+     int n_entrees;
+     int n_neurones;
+} Couche;

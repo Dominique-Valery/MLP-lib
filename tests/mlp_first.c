@@ -49,6 +49,12 @@ void rempcouche(Couche network[], int n_couches, int reference[], int m){
      }
 }
 
+void liberer_couche_matrix(Couche couche[], int taille){
+     for (int i = 0; i < taille; i++){
+          liberer_couche(couche[i]);
+     }
+}
+
 int main(void){
 
      int m = 100;
@@ -56,6 +62,8 @@ int main(void){
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
+
+     liberer_couche_matrix(mlp, n_couches);
      return 0;
 }
 

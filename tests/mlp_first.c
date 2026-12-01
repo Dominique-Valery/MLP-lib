@@ -44,15 +44,9 @@ void liberer_couche(Couche couche){
 
 int main(void){
 
-     Couche couche1;
-     couche1 = create_couche(9, 8, 100);
-     printf("Couche W de couche1 :\n");
-     printt(couche1.W, 8, 9);
-     printf("Couche b de couche1 :\n");
-     printt(couche1.b, 8, 1);
-
-     liberer_couche(couche1);
-     
+     int architecture[] = {2, 4, 6, 6, 5, 2, 1};
+     int n_couches = (sizeof(architecture) / sizeof(int) - 1);
+     Couche mlp[n_couches];
      return 0;
 }
 

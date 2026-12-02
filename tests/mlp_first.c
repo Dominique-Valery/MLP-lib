@@ -71,6 +71,27 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
      }
 }
 
+void back_propagation(Couche network[], double X[], double Y[], int n_couches, int m){
+
+     double *pointeur;
+     for (int i = n_couches - 1; i >= 0; i--){
+          if (i == 0){
+               pointeur = X;
+          }
+          else {
+               pointeur = network[i - 1].A;
+          }
+          if (i == n_couches - 1){
+               soustraction(network[i].dZ, network[i].A, Y, 1, network[i].n_neurones, m);
+          }
+          else {
+               double W_T = malloc((network[i + 1].n_entrees * network[i + 1].n_neurones) * sizeof(double));
+               transposee(network[i + 1].W, W_T, network[i + 1].n_neurones, network[i + 1].n_entrees);
+               double receiver = malloc((network[i + 1].n_entrees * m) * sizeof(double));
+               dsigmoidmatrix(network[i].A, network[i].dZ, network[i].n_entrees, m);
+               prodmatrix(W_T, network[i + 1].dZ, receiver, network[i + 1].n_entrees, network[i + 1].n_neurones, m);
+               multiplication(network[i].dZ, receiver, network[i].dZ, 2, network[i 
+
 int main(void){
 
      int m = 100;

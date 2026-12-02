@@ -73,9 +73,9 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
 
 void back_propagation(Couche network[], double X[], double Y[], int n_couches, int m){
 
-     double *pointeur, *transpo
+     double *pointeur, *transpo;
      for (int i = n_couches - 1; i >= 0; i--){
-          *transpo = malloc((network[i].n_entrees * m) * sizeof(double));
+          transpo = malloc((network[i].n_entrees * m) * sizeof(double));
           if (i == 0){
                pointeur = X;
                transposee(pointeur, transpo, network[i].n_entrees, m);
@@ -85,18 +85,19 @@ void back_propagation(Couche network[], double X[], double Y[], int n_couches, i
                transposee(pointeur, transpo, network[i].n_entrees, m);
           }
           if (i == n_couches - 1){
-               soustraction(network[i].dZ, network[i].A, Y, 1, network[i].n_neurones, m);
+               soustraction(network[i].dZ, network[i].A, Y, 2, network[i].n_neurones, m);
           }
           else {
                double *W_T = malloc((network[i + 1].n_entrees * network[i + 1].n_neurones) * sizeof(double));
                transposee(network[i + 1].W, W_T, network[i + 1].n_neurones, network[i + 1].n_entrees);
                double *receiver = malloc((network[i + 1].n_entrees * m) * sizeof(double));
-               dsigmoidmatrix(network[i].A, network[i].dZ, network[i].n_entrees, m);
+               dsigmoidmatrix(network[i].A, network[i].dZ, network[i].n_neurones, m);
                prodmatrix(W_T, network[i + 1].dZ, receiver, network[i + 1].n_entrees, network[i + 1].n_neurones, m);
                multiplication(network[i].dZ, receiver, network[i].dZ, 2, network[i].n_neurones, m);
 
                free(W_T);
                free(receiver);
+               free(transpo);
 
 
           }
@@ -123,6 +124,7 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, int
      soustraction(b, b, db, 2, n_neurones, 1);
 }
 
+void train(Couche network[], double X[], double Y[], int n_couches, int m, 
 
 int main(void){
 

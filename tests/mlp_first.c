@@ -73,24 +73,53 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
 
 void back_propagation(Couche network[], double X[], double Y[], int n_couches, int m){
 
-     double *pointeur;
+     double *pointeur, *transpo;
      for (int i = n_couches - 1; i >= 0; i--){
           if (i == 0){
                pointeur = X;
+               transposee(pointeur, transpo, network[i].n_entrees, m);
           }
           else {
                pointeur = network[i - 1].A;
+               transposee(pointeur, transpo, network[i].n_entrees, m);
           }
           if (i == n_couches - 1){
                soustraction(network[i].dZ, network[i].A, Y, 1, network[i].n_neurones, m);
           }
           else {
-               double W_T = malloc((network[i + 1].n_entrees * network[i + 1].n_neurones) * sizeof(double));
+               double *W_T = malloc((network[i + 1].n_entrees * network[i + 1].n_neurones) * sizeof(double));
                transposee(network[i + 1].W, W_T, network[i + 1].n_neurones, network[i + 1].n_entrees);
-               double receiver = malloc((network[i + 1].n_entrees * m) * sizeof(double));
+               double *receiver = malloc((network[i + 1].n_entrees * m) * sizeof(double));
                dsigmoidmatrix(network[i].A, network[i].dZ, network[i].n_entrees, m);
                prodmatrix(W_T, network[i + 1].dZ, receiver, network[i + 1].n_entrees, network[i + 1].n_neurones, m);
-               multiplication(network[i].dZ, receiver, network[i].dZ, 2, network[i 
+               multiplication(network[i].dZ, receiver, network[i].dZ, 2, network[i].n_neurones, m);
+
+               prodmatrix(network[i].dZ, transpo, network[i].dW, network[i].n_neurones, m, network[i].n_entrees);
+               multiplication(network[i].dW, network[i].dW, &(double){1.00/m), 0, network[i].n_neurones, network[i].n_entrees);
+
+               for (int j = 0; j < n_neurones; j++){
+
+                    network[i].db[j] = somme(&network[i].dZ[j * m], 1, m);
+                    network[i].db[j] /= m;
+               }
+
+               free(W_T);
+               free(receiver);
+
+
+          }
+     }
+
+}
+
+void update(double W[], double b[], double dW[], double db[], int n_entrees, int n_neurones, double learning_rate){
+     multiplication(dW, dW, &learning_rate, 0, n_neurones, n_entree);
+     soustraction(W, W, dW, 2, n_neurones, n_entrees);
+
+     multiplication(db, db, &learning_rate, 0, n_neurones, 1);
+     soustraction(b, b, db, 2, n_neurones, 1);
+}
+
 
 int main(void){
 

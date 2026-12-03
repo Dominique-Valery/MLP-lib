@@ -162,7 +162,7 @@ void accuracy(Couche network[], double X[], double Y[], int m, int n_couches){
               b++;
           }
      }
-     printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / m) * 100));
+     printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / m) * 100);
 }
 
 int main(void){

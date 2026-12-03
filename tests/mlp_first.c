@@ -171,12 +171,12 @@ int main(void){
      double Y[100] = {1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1};
 
      int m = 100;
-     int architecture[] = {2, 4, 6, 1};
+     int architecture[] = {2, 4, 6, 8, 9, 9, 10, 9, 9, 8, 6, 4, 3, 1};
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
 
-     train(mlp, X, Y, n_couches, m, 10000, 0.8);
+     train(mlp, X, Y, n_couches, m, 100000000, 0.8);
 
      accuracy(mlp, X, Y, m, n_couches);
 

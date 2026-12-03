@@ -97,7 +97,6 @@ void back_propagation(Couche network[], double X[], double Y[], int n_couches, i
 
                free(W_T);
                free(receiver);
-               free(transpo);
 
 
           }
@@ -105,11 +104,13 @@ void back_propagation(Couche network[], double X[], double Y[], int n_couches, i
           prodmatrix(network[i].dZ, transpo, network[i].dW, network[i].n_neurones, m, network[i].n_entrees);
           multiplication(network[i].dW, network[i].dW, &(double){1.00/m}, 0, network[i].n_neurones, network[i].n_entrees);
 
-          for (int j = 0; j < n_neurones; j++){
+          for (int j = 0; j < network[i].n_neurones; j++){
 
                network[i].db[j] = somme(&network[i].dZ[j * m], 1, m);
                network[i].db[j] /= m;
           }
+
+          free(transpo);
 
 
      }
@@ -136,13 +137,13 @@ void train(Couche network[], double X[], double Y[], int n_couches, int m, int n
           }
           b++;
           if (b == 100){
-               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix(network[n_couches - 1], Y, 1, m));
+               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix(network[n_couches - 1].A, Y, 1, m));
                b = 0;
                n++;
           }
      }
 
-     printf("Après %d itération, le coût final est %f, n_iter, loglossmatrix(network[n_couches - 1], Y, 1, m));
+     printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix(network[n_couches - 1].A, Y, 1, m));
 
 }     
 

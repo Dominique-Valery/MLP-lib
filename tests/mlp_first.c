@@ -176,7 +176,7 @@ int main(void){
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
 
-     train(mlp, X, Y, n_couches, m, 10000, 0.1);
+     train(mlp, X, Y, n_couches, m, 10000, 0.5);
 
      accuracy(mlp, X, Y, m, n_couches);
 

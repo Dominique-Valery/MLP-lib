@@ -175,6 +175,7 @@ int main(void){
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
+     multiplication(X, X, &(double){1 / 100}, 0, 2, m);
 
      train(mlp, X, Y, n_couches, m, 100000000, 5);
 

@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 int main(){
-     FILE *train = fopen("../mnist/train-images.idx3-ubyte", "rb");
+     FILE *train = fopen("mnist/train-images.idx3-ubyte", "rb");
      if (train == NULL){
           printf("Impossible d'ouvrir le fichier d'entrainement\n");
           return 1;
@@ -10,7 +10,7 @@ int main(){
      else {
           printf("fichier d'entrainement ouvert\n");
      }
-     FILE *labels = fopen("../mnist/train-labels.idx1-ubyte", "rb");
+     FILE *labels = fopen("mnist/train-labels.idx1-ubyte", "rb");
      if (labels == NULL){
           printf("Impossible d'ouvrir le fichier d'etiquettes\n");
           fclose(train);

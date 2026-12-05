@@ -27,6 +27,7 @@ int main(){
      n_y = fread(labelsentete, 1, 8, labels);
      if (n_t != 16){
           printf("Lecture de l'entete de train incomplete\n");
+     }
      else if (n_y != 8){
           printf("Lecture de l'entete de labels incomplete\n");
      }

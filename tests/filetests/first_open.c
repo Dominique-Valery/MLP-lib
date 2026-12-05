@@ -20,6 +20,23 @@ int main(){
          printf("fichier d'etiquettes ouvert\n");
      }
 
+     unsigned char trainentete[16], labelsentete[8];
+     size_t n_t, n_y;
+
+     n_t = fread(trainentete, 1, 16, train);
+     n_y = fread(labelsentete, 1, 8, labels);
+     if (n_t != 16){
+          printf("Lecture de l'entete de train incomplete\n");
+     else if (n_y != 8){
+          printf("Lecture de l'entete de labels incomplete\n");
+     }
+     else {
+          printf("Lecture des entete reussi\n");
+     }
+
+
+
+
      fclose(train);
      fclose(labels);
 

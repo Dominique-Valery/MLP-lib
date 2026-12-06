@@ -205,7 +205,7 @@ double somme(double tableau[], int lignes, int colonnes){
 }
 
 void dsigmoidmatrix(double A[], double retour[], int lignes, int colonnes){
-    double *dA = ((lignes * colonnes) * sizeof(double));
+    double *dA = malloc((lignes * colonnes) * sizeof(double));
     multiplication(dA, A, &(double){-1.0}, 0, lignes, colonnes);
     addition(dA, dA, &(double){1.0}, 0, lignes, colonnes);
     multiplication(retour, A, dA, 2, lignes, colonnes);

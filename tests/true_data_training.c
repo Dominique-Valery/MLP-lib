@@ -184,7 +184,7 @@ int main(void){
           printf("Ouverture du fichier test impossible\n");
           return 1;
      }
-     FILE *ltest = fopen("mnist/t10k-labels.idx1-ubyte" "rb");
+     FILE *ltest = fopen("mnist/t10k-labels.idx1-ubyte", "rb");
      if (ltest == NULL){
           printf("Ouverture des labels de test impossible\n");
           fclose(test);

@@ -35,6 +35,24 @@ int main(){
           printf("Lecture des entete reussi\n");
      }
 
+     unsigned long pixel[784];
+
+     fread(pixel, 1, 784, train);
+
+     for (int i = 0; i < 27; i++){
+          for (int j = 0; j < 27; j++){
+               if (pixel[i * 27 + j] > 188){
+                    printf("#");
+               }
+               else if (pixel[i * 27 + j] > 78){
+                    printf("+");
+               }
+               else {
+                    printf(".");
+               }
+          }
+          printf("\n");
+     }
 
 
 

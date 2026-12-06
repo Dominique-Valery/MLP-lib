@@ -5,7 +5,7 @@
 #include "../include/maths.h"
 
 double rando(void){
-    double randomi = (double)rand() / RAND_MAX;
+    double randomi = (double)rand() / RAND_MAX - 0.5;
     return randomi;
 }
 
@@ -149,7 +149,7 @@ void sigmoidmatrix(double tableau1[], double tableau2[], int i, int j){
 
 void transposee(double tableau[], double tableau_sortie[],  int i, int j){
     int n = i * j;
-    double tab[n];
+    double *tab = malloc(n * sizeof(double));
     for (int a = 0; a < i; a++){
         for (int b = 0; b < j; b++){
             tab[b * i + a] = tableau[a * j + b];
@@ -158,6 +158,8 @@ void transposee(double tableau[], double tableau_sortie[],  int i, int j){
     for (int c = 0; c < n; c++){
         tableau_sortie[c] = tab[c];
     }
+
+    free(tab);
 }
 
 double logloss(double A, double y){
@@ -203,10 +205,11 @@ double somme(double tableau[], int lignes, int colonnes){
 }
 
 void dsigmoidmatrix(double A[], double retour[], int lignes, int colonnes){
-    double dA[lignes * colonnes];
+    double *dA = ((lignes * colonnes) * sizeof(double));
     multiplication(dA, A, &(double){-1.0}, 0, lignes, colonnes);
     addition(dA, dA, &(double){1.0}, 0, lignes, colonnes);
     multiplication(retour, A, dA, 2, lignes, colonnes);
+    free(dA);
 }
 
 /*Optionnel, mais c'est juste pour charger vos donnees directement dans votre entrainement si vous utilisez MNIST*/

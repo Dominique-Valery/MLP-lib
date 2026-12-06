@@ -19,7 +19,7 @@ Couche create_couche(int n_entrees, int n_neurones, int m){
      couche.n_entrees = n_entrees;
      couche.n_neurones = n_neurones;
      couche.W = malloc((n_neurones * n_entrees) * sizeof(double));
-     couche.b = malloc(n_neurones * sizeof(double));
+     couche.b = calloc(n_neurones, sizeof(double));
      couche.dW = malloc((n_neurones * n_entrees) * sizeof(double));
      couche.db = malloc(n_neurones * sizeof(double));
      couche.Z = malloc((n_neurones * m) * sizeof(double));
@@ -27,7 +27,6 @@ Couche create_couche(int n_entrees, int n_neurones, int m){
      couche.dZ = malloc((n_neurones * m) * sizeof(double));
 
      remptab(couche.W, n_neurones, n_entrees);
-     remptab(couche.b, n_neurones, 1);
 
      return couche;
 }
@@ -125,7 +124,7 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, int
      soustraction(b, b, db, 2, n_neurones, 1);
 }
 
-void train(Couche network[], double X[], double Y[], int n_couches, int m, int n_iter, double learning_rate){
+void training(Couche network[], double X[], double Y[], int n_couches, int m, int n_iter, double learning_rate){
 
      int b = 0, n = 0;
      for (int x = 0; x < n_iter; x++){
@@ -192,9 +191,8 @@ int main(void){
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
-     multiplication(X, X, &(double){1000}, 0, 2, m);
 
-     train(mlp, X, Y, n_couches, m, 100000000, 5);
+     training(mlp, X, Y, n_couches, m, 300, 0.5);
 
      accuracy(mlp, X, Y, m, n_couches);
 

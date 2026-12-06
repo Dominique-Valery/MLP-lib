@@ -208,3 +208,38 @@ void dsigmoidmatrix(double A[], double retour[], int lignes, int colonnes){
     addition(dA, dA, &(double){1.0}, 0, lignes, colonnes);
     multiplication(retour, A, dA, 2, lignes, colonnes);
 }
+
+/*Optionnel, mais c'est juste pour charger vos donnees directement dans votre entrainement si vous utilisez MNIST*/
+
+int load_mnist(double X[], double Y[], int m, FILE *train, FILE *labels){
+     fseek(train, 16, SEEK_SET);
+     fseek(labels, 8, SEEK_SET);
+
+     size_t test1, test2;
+     unsigned char pixels[784], labs;
+     int n = 0;
+     while (n < m){
+          test1 = fread(pixels, 1, 784, train);
+          if (test1 != 784){
+               printf("Erreur, impossibilité de lire correctement l'image\n");
+               return n;
+          }
+          else {
+               test2 = fread(&labs, 1, 1, labels);
+               if (test2 != 1){
+                    printf("Problème lors de la lecture de l'etiquette\n");
+                    return n;
+               }
+               else {
+                    if (labs == 0 || labs == 1){
+                         for (int i = 0; i < 784; i++){
+                              X[i * m + n] = pixels[i] / 255.0;
+                         }
+                         Y[n] = labs;
+                         n++;
+                    }
+               }
+          }
+     }
+     return n;
+}

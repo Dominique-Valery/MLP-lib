@@ -17,6 +17,6 @@ double logloss(double A, double y);
 double loglossmatrix(double A[], double y[], int lignes, int colonnes);
 double somme(double tableau[], int lignes, int colonnes);
 void dsigmoidmatrix(double A[], double retour[], int lignes, int colonnes);
-
+int load_mnist(double X[], double Y[], int m, FILE *train, FILE *labels);
 
 #endif

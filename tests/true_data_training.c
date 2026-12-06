@@ -179,14 +179,28 @@ int main(void){
           fclose(train);
           return 1;
      }
+     FILE *test = fopen("mnist/t10k-images.idx3-ubyte", "rb");
+     if (test == NULL){
+          printf("Ouverture du fichier test impossible\n");
+          return 1;
+     }
+     FILE *ltest = fopen("mnist/t10k-labels.idx1-ubyte" "rb");
+     if (ltest == NULL){
+          printf("Ouverture des labels de test impossible\n");
+          fclose(test);
+          return 1;
+     }
 
 
      int m = 2000;
 
      double *X = malloc((784 * m) * sizeof(double));
      double *Y = malloc(m * sizeof(double));
+     double *X_test = malloc((784 * m) * sizeof(double));
+     double *Y_test = malloc(m * sizeof(double));
 
      int n = load_mnist(X, Y, m, train, labels);
+     printf("retour du nopbre d'images chargées pour l'entrainement : %d\n", n);
      int architecture[] = {784, 32, 1};
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
      Couche mlp[n_couches];
@@ -194,14 +208,19 @@ int main(void){
 
      training(mlp, X, Y, n_couches, m, 300, 0.5);
 
-     accuracy(mlp, X, Y, m, n_couches);
+
+     int o = load_mnist(X_test, Y_test, m, test, ltest);
+     accuracy(mlp, X_test, Y_test, m, n_couches);
+
 
      liberer_couche_matrix(mlp, n_couches);
-
      fclose(train);
      fclose(labels);
      free(X);
      free(Y);
+     free(X_test);
+     free(Y_test);
+
      
      return 0;
 }

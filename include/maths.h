@@ -1,6 +1,8 @@
 #ifndef MATHS_H
 #define MATHS_H
 
+#include <stdio.h>
+
 double rando(void);
 void remptab(double tableau[], int lignes, int colonnes);
 void printt(double tableau[], int lignes, int colonnes);

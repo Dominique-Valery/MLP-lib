@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <"../include/maths.h">
+#include "../../include/maths.h"
 
 int main(){
      FILE *train = fopen("mnist/train-images.idx3-ubyte", "rb");

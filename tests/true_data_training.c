@@ -63,10 +63,18 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
           else {
                pointeur = network[i - 1].A;
           }
+          if (i != n_couches - 1){
+               prodmatrix(network[i].W, pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
+               addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
+               leakyrelu(network[i].Z, network[i].A, network[i].n_neurones, m);
+          }
+          else {
+               prodmatrix(network[i].W, pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
+               addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
+               sigmoidmatrix(network[i].Z, network[i].A, network[i].n_neurones, m);
+          }
 
-          prodmatrix(network[i].W, pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
-          addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
-          leakyrelu(network[i].Z, network[i].A, network[i].n_neurones, m);
+
      }
 }
 
@@ -206,7 +214,7 @@ int main(void){
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
 
-     training(mlp, X, Y, n_couches, m, 300, 0.8);
+     training(mlp, X, Y, n_couches, m, 300, 0.6);
 
 
      int o = load_mnist(X_test, Y_test, m, test, ltest);

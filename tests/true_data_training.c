@@ -222,7 +222,7 @@ int main(void){
      free(X_test);
      free(Y_test);
      fclose(test);
-     fclose(ltest)
+     fclose(ltest);
 
      
      return 0;

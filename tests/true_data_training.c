@@ -206,7 +206,7 @@ int main(void){
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
 
-     training(mlp, X, Y, n_couches, m, 300, 0.5);
+     training(mlp, X, Y, n_couches, m, 300, 0.8);
 
 
      int o = load_mnist(X_test, Y_test, m, test, ltest);

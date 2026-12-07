@@ -66,7 +66,7 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
 
           prodmatrix(network[i].W, pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
           addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
-          sigmoidmatrix(network[i].Z, network[i].A, network[i].n_neurones, m);
+          leakyrelu(network[i].Z, network[i].A, network[i].n_neurones, m);
      }
 }
 
@@ -90,7 +90,7 @@ void back_propagation(Couche network[], double X[], double Y[], int n_couches, i
                double *W_T = malloc((network[i + 1].n_entrees * network[i + 1].n_neurones) * sizeof(double));
                transposee(network[i + 1].W, W_T, network[i + 1].n_neurones, network[i + 1].n_entrees);
                double *receiver = malloc((network[i + 1].n_entrees * m) * sizeof(double));
-               dsigmoidmatrix(network[i].A, network[i].dZ, network[i].n_neurones, m);
+               dleakyrelu(network[i].A, network[i].dZ, network[i].n_neurones, m);
                prodmatrix(W_T, network[i + 1].dZ, receiver, network[i + 1].n_entrees, network[i + 1].n_neurones, m);
                multiplication(network[i].dZ, receiver, network[i].dZ, 2, network[i].n_neurones, m);
 

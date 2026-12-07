@@ -200,7 +200,7 @@ int main(void){
      double *Y_test = malloc(m * sizeof(double));
 
      int n = load_mnist(X, Y, m, train, labels);
-     printf("retour du nopbre d'images chargées pour l'entrainement : %d\n", n);
+     printf("retour du nombre d'images chargées pour l'entrainement : %d\n", n);
      int architecture[] = {784, 32, 1};
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
      Couche mlp[n_couches];
@@ -210,6 +210,7 @@ int main(void){
 
 
      int o = load_mnist(X_test, Y_test, m, test, ltest);
+     printf("retour du nombre d'images chargées pour le test : %d\n", o);
      accuracy(mlp, X_test, Y_test, m, n_couches);
 
 
@@ -220,6 +221,8 @@ int main(void){
      free(Y);
      free(X_test);
      free(Y_test);
+     fclose(test);
+     fclose(ltest)
 
      
      return 0;

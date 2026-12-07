@@ -131,13 +131,24 @@ double relu(double x){
     return x > 0 ? x : 0;
 }
 
-void leakyrelu(double tableau[], int i, int j){
+void leakyrelu(double tableau1[], double tableau2[], int i, int j){
     int n = i * j;
     for (int a = 0; a < n; a++){
-        if (tableau[a] < 0){
-            tableau[a] *= 0.01;
+        if (tableau1[a] < 0){
+            tableau2[a] = tableau1[a] * 0.01;
+        }
+        else {
+            tableau2[a] = tableau1[a];
         }
     }
+}
+
+void dleakyrelu(double tableau1[], double tableau2[], int i, int j){
+     int n = i * j;
+     for (int a = 0; a < n; a++){
+         if (tableau1[a] < 0){tableau2[a] = 0.01;}
+         else {tableau2[a] = 1;}
+     }
 }
 
 void sigmoidmatrix(double tableau1[], double tableau2[], int i, int j){

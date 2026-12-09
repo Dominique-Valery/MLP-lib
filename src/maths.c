@@ -278,6 +278,6 @@ void softmax(double tab1[], double tab2[], int n_colonnes, int n_neurones, int i
           n += exp((tab1[i * n_colonnes + i_colonne]) - (tab1[pos]));
      }
      for (int i = 0; i < n_neurones; i++){
-          tab2[i * n_colonnes + i_colonne] = (exp(tab1[i * n_colonnes + i_colonne]) / n);
+          tab2[i * n_colonnes + i_colonne] = (exp((tab1[i * n_colonnes + i_colonne] - (tab1[pos])) / n);
      }
 }

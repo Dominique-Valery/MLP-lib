@@ -206,6 +206,31 @@ double loglossmatrix(double A[], double y[], int lignes, int colonnes){
     return Log_partiel/m;
 }
 
+double loglossmatrix2.0(double A[], double y[], int lignes, int colonnes){
+    double Log_partiel1 = 0.00000000;
+    double A_i;
+    for (int j = 0; j < colonnes; j++){
+        for (int i = 0; i < lignes; i++){
+             
+            if (A[i * colonnes + j] < 1e-14){
+                 A_i = 1e-14;
+            }
+            else if (A[i * colonnes + j] > 1 - 1e-14){
+                 A_i = 1 - 1e-14;
+            }
+            else {
+                 A_i = A[i * colonnes + j];
+            }
+
+            Log_partiel1 += -(y[i * colonnes + j] * log(A_i));
+        }
+
+        Log_partiel2 += Log_partiel1;
+    
+    }
+    return Log_partiel2/colonnes;
+}
+
 double somme(double tableau[], int lignes, int colonnes){
     int m = lignes * colonnes;
     double somme_partielle = 0;
@@ -258,6 +283,38 @@ int load_mnist(double X[], double Y[], int m, FILE *train, FILE *labels){
      return n;
 }
 
+int load_mnist_2.0(double X[], double Y[], int m, FILE *train, FILE *labels){
+     fseek(train, 16, SEEK_SET);
+     fseek(labels, 8, SEEK_SET);
+
+     size_t test1, test2;
+     unsigned char pixels[784], labs;
+     int n = 0;
+     while (n < m){
+          test1 = fread(pixels, 1, 784, train);
+          if (test1 != 784){
+               printf("Erreur, impossibilité de lire correctement l'image\n");
+               return n;
+          }
+          else {
+               test2 = fread(&labs, 1, 1, labels);
+               if (test2 != 1){
+                    printf("Problème lors de la lecture de l'etiquette\n");
+                    return n;
+               }
+               else {
+
+                    for (int i = 0; i < 784; i++){
+                         X[i * m + n] = pixels[i] / 255.0;
+                    }
+                    Y[labs * m + n] = 1
+                    n++;
+               }
+          }
+     }
+     return n;
+
+
 int argmax(double *A, int n, int i, int i_colonne){
      int max_index = i_colonne;
      double max = A[max_index];
@@ -271,9 +328,9 @@ int argmax(double *A, int n, int i, int i_colonne){
      return max_index;
 }
 
-void softmax(double tab1[], double tab2[], int n_colonnes, int n_neurones, int i_colonne, int m){
+void softmax(double tab1[], double tab2[], int n_colonnes, int n_neurones, int i_colonne){
      double n = 0;
-     int pos = argmax(tab1, n_colonnes, m, i_colonne);
+     int pos = argmax(tab1, n_colonnes, n_neurones, i_colonne);
      for (int i = 0; i < n_neurones; i++){
           n += exp((tab1[i * n_colonnes + i_colonne]) - (tab1[pos]));
      }

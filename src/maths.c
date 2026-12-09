@@ -259,10 +259,13 @@ int load_mnist(double X[], double Y[], int m, FILE *train, FILE *labels){
 }
 
 int argmax(double *A, int n, int i, int i_colonne){
-     int max_index = 0;
+     int max_index = i_colonne;
+     int max = A[max_index];
+     
      for(int a = 0; a < i; a++){
-          if(A[a * n + i_colonne] > A[max_index]){
+          if(A[a * n + i_colonne] > max){
                max_index = a * n + i_colonne;
+               max = A[a * n + i_colonne];
           }
      }
      return max_index;

@@ -260,7 +260,7 @@ int load_mnist(double X[], double Y[], int m, FILE *train, FILE *labels){
 
 int argmax(double *A, int n, int i, int i_colonne){
      int max_index = 0;
-     for(int a = 1; a < n; a++){
+     for(int a = 0; a < i; a++){
           if(A[a * n + i_colonne] > A[max_index]){
                max_index = a * n + i_colonne;
           }
@@ -275,6 +275,6 @@ void softmax(double tab1[], double tab2[], int n_colonnes, int n_neurones, int i
           n += exp((tab1[i * n_colonnes + i_colonne]) - (tab1[pos]));
      }
      for (int i = 0; i < n_neurones; i++){
-          tab2[i * n_colonnes + i_colonne] = tab1[i * n_colonnes + i_colonne] / n;
+          tab2[i * n_colonnes + i_colonne] = (exp(tab1[i * n_colonnes + i_colonne]) / n);
      }
 }

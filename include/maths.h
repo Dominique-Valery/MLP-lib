@@ -21,5 +21,7 @@ double loglossmatrix(double A[], double y[], int lignes, int colonnes);
 double somme(double tableau[], int lignes, int colonnes);
 void dsigmoidmatrix(double A[], double retour[], int lignes, int colonnes);
 int load_mnist(double X[], double Y[], int m, FILE *train, FILE *labels);
+int argmax(double A[], int colonnes, int lignes, int i_colonne);
+void softmax(double tab1[], double tab2[], int n_colonnes, int n_lignes, int i_colonne, int m); 
 
 #endif

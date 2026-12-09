@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "../include/maths.h"
+#include <math.h>
 
 typedef struct {
      double *W;
@@ -27,6 +28,9 @@ Couche create_couche(int n_entrees, int n_neurones, int m){
      couche.dZ = malloc((n_neurones * m) * sizeof(double));
 
      remptab(couche.W, n_neurones, n_entrees);
+     for (int i = 0; i < (n_neurones * n_entrees); i++){
+          couche.W[i] = couche.W[i] * (sqrt(2.0 / n_entrees) / 0.2887);
+     }
 
      return couche;
 }

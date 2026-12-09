@@ -149,8 +149,8 @@ void training(Couche network[], double X[], double Y[], int n_couches, int m, in
                update(network[a].W, network[a].b, network[a].dW, network[a].db, network[a].n_entrees, network[a].n_neurones, learning_rate);
           }
           b++;
-          if (b == 100){0
-n               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix2(network[n_couches - 1].A, Y, 1, m));
+          if (b == 100){
+               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix2(network[n_couches - 1].A, Y, 1, m));
                b = 0;
                n++;
           }
@@ -170,7 +170,7 @@ void accuracy(Couche network[], double X[], double Y[], int m, int n_couches){
           if (a == c){
               b++;
           }
-     }b
+     }
      printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / m) * 100);
 }
 

@@ -206,8 +206,8 @@ double loglossmatrix(double A[], double y[], int lignes, int colonnes){
     return Log_partiel/m;
 }
 
-double loglossmatrix2.0(double A[], double y[], int lignes, int colonnes){
-    double Log_partiel1 = 0.00000000;
+double loglossmatrix2(double A[], double y[], int lignes, int colonnes){
+    double Log_partiel1 = 0.00000000, Log_partiel2 = 0.00000000;
     double A_i;
     for (int j = 0; j < colonnes; j++){
         for (int i = 0; i < lignes; i++){
@@ -226,7 +226,8 @@ double loglossmatrix2.0(double A[], double y[], int lignes, int colonnes){
         }
 
         Log_partiel2 += Log_partiel1;
-    
+        Log_partiel1 = 0.000000;
+        
     }
     return Log_partiel2/colonnes;
 }
@@ -283,7 +284,7 @@ int load_mnist(double X[], double Y[], int m, FILE *train, FILE *labels){
      return n;
 }
 
-int load_mnist_2.0(double X[], double Y[], int m, FILE *train, FILE *labels){
+int load_mnist_2(double X[], double Y[], int m, FILE *train, FILE *labels){
      fseek(train, 16, SEEK_SET);
      fseek(labels, 8, SEEK_SET);
 
@@ -307,12 +308,13 @@ int load_mnist_2.0(double X[], double Y[], int m, FILE *train, FILE *labels){
                     for (int i = 0; i < 784; i++){
                          X[i * m + n] = pixels[i] / 255.0;
                     }
-                    Y[labs * m + n] = 1
+                    Y[labs * m + n] = 1;
                     n++;
                }
           }
      }
      return n;
+}
 
 
 int argmax(double *A, int n, int i, int i_colonne){

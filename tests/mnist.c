@@ -75,7 +75,7 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
           else {
                prodmatrix(network[i].W, pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
                addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
-               for (int i = 0; i < m; i++){
+               for (int k = 0; k < m; k++){
                     softmax(network[i].Z, network[i].A, m, network[i].n_neurones, i);
                }
           }
@@ -149,14 +149,14 @@ void training(Couche network[], double X[], double Y[], int n_couches, int m, in
                update(network[a].W, network[a].b, network[a].dW, network[a].db, network[a].n_entrees, network[a].n_neurones, learning_rate);
           }
           b++;
-          if (b == 100){
-               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix(network[n_couches - 1].A, Y, 1, m));
+          if (b == 100){0
+n               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix2(network[n_couches - 1].A, Y, 1, m));
                b = 0;
                n++;
           }
      }
 
-     printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix(network[n_couches - 1].A, Y, 1, m));
+     printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix2(network[n_couches - 1].A, Y, 1, m));
 
 }
 
@@ -170,7 +170,7 @@ void accuracy(Couche network[], double X[], double Y[], int m, int n_couches){
           if (a == c){
               b++;
           }
-     }
+     }b
      printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / m) * 100);
 }
 
@@ -209,7 +209,7 @@ int main(void){
      double *X_test = malloc((784 * m) * sizeof(double));
      double *Y_test = calloc((10 * m), sizeof(double));
 
-     int n = load_mnist_2.0(X, Y, m, train, labels);
+     int n = load_mnist_2(X, Y, m, train, labels);
      printf("retour du nombre d'images chargées pour l'entrainement : %d\n", n);
      int architecture[] = {784, 32, 10};
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
@@ -219,7 +219,7 @@ int main(void){
      training(mlp, X, Y, n_couches, m, 300, 0.6);
 
 
-     int o = load_mnist_2.p(X_test, Y_test, m, test, ltest);
+     int o = load_mnist_2(X_test, Y_test, m, test, ltest);
      printf("retour du nombre d'images chargées pour le test : %d\n", o);
      accuracy(mlp, X_test, Y_test, m, n_couches);
 

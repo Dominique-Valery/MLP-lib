@@ -76,7 +76,7 @@ void forward_propagation(Couche network[], int n_couches, double X[], int m){
                prodmatrix(network[i].W, pointeur, network[i].Z, network[i].n_neurones, network[i].n_entrees, m);
                addition(network[i].Z, network[i].Z, network[i].b, 1, network[i].n_neurones, m);
                for (int k = 0; k < m; k++){
-                    softmax(network[i].Z, network[i].A, m, network[i].n_neurones, i);
+                    softmax(network[i].Z, network[i].A, m, network[i].n_neurones, k);
                }
           }
 
@@ -150,13 +150,13 @@ void training(Couche network[], double X[], double Y[], int n_couches, int m, in
           }
           b++;
           if (b == 100){
-               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix2(network[n_couches - 1].A, Y, 1, m));
+               printf("Iteration %d, Coût N° %d = %f \n", x + 1, n + 1, loglossmatrix2(network[n_couches - 1].A, Y, network[n_couches - 1].n_neurones, m));
                b = 0;
                n++;
           }
      }
 
-     printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix2(network[n_couches - 1].A, Y, 1, m));
+     printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix2(network[n_couches - 1].A, Y, network[n_couches - 1].n_neurones, m));
 
 }
 
@@ -202,7 +202,7 @@ int main(void){
      }
 
 
-     int m = 2000;
+     int m = 60000;
 
      double *X = malloc((784 * m) * sizeof(double));
      double *Y = calloc((10 * m), sizeof(double));
@@ -216,12 +216,14 @@ int main(void){
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
 
-     training(mlp, X, Y, n_couches, m, 300, 0.6);
+     training(mlp, X, Y, n_couches, m, 500, 0.8);
+
+     int x = 10000;
 
 
      int o = load_mnist_2(X_test, Y_test, m, test, ltest);
      printf("retour du nombre d'images chargées pour le test : %d\n", o);
-     accuracy(mlp, X_test, Y_test, m, n_couches);
+     accuracy(mlp, X_test, Y_test, x, n_couches);
 
 
      liberer_couche_matrix(mlp, n_couches);

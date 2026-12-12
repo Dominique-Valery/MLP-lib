@@ -1,0 +1,31 @@
+int load_mnist_2(double X[], double Y[], int m, FILE *train, FILE *labels){
+     fseek(train, 16, SEEK_SET);
+     fseek(labels, 8, SEEK_SET);
+
+     size_t test1, test2;
+     unsigned char pixels[784], labs;
+     int n = 0;
+     while (n < m){
+          test1 = fread(pixels, 1, 784, train);
+          if (test1 != 784){
+               printf("Erreur, impossibilité de lire correctement l'image\n");
+               return n;
+          }
+          else {
+               test2 = fread(&labs, 1, 1, labels);
+               if (test2 != 1){
+                    printf("Problème lors de la lecture de l'etiquette\n");
+                    return n;
+               }
+               else {
+
+                    for (int i = 0; i < 784; i++){
+                         X[i * m + n] = pixels[i] / 255.0;
+                    }
+                    Y[labs * m + n] = 1;
+                    n++;
+               }
+          }
+     }
+     return n;
+}

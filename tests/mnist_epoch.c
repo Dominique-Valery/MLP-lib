@@ -137,6 +137,40 @@ void update(double W[], double b[], double dW[], double db[], int n_entrees, int
      multiplication(db, db, &learning_rate, 0, n_neurones, 1);
      soustraction(b, b, db, 2, n_neurones, 1);
 }
+int loading(double X[], double Y[], int m, FILE *train, FILE *labels, int x){
+
+     if (x == 0){
+          fseek(train, 16, SEEK_SET);
+          fseek(labels, 8, SEEK_SET);
+     }
+
+     size_t test1, test2;
+     unsigned char pixels[784], labs;
+     int n = 0;
+     while (n < m){
+          test1 = fread(pixels, 1, 784, train);
+          if (test1 != 784){
+               printf("Erreur, impossibilité de lire correctement l'image\n");
+               return n;
+          }
+          else {
+               test2 = fread(&labs, 1, 1, labels);
+               if (test2 != 1){
+                    printf("Problème lors de la lecture de l'etiquette\n");
+                    return n;
+               }
+               else {
+
+                    for (int i = 0; i < 784; i++){
+                         X[i * m + n] = pixels[i] / 255.0;
+                    }
+                    Y[labs * m + n] = 1;
+                    n++;
+               }
+          }
+     }
+     return n;
+}
 
 void training(Couche network[], int n_couches, int m, double learning_rate, FILE *train, FILE *labels){
 
@@ -150,10 +184,12 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
      else {
           n_iter = 60000 / m;
      }
-     int b = 0, n = 0, s = 0;
+     int b = 0, n = 0, z = 0;
      for (int x = 0; x < n_iter; x++){
-          int z = load_mnist_2(X, Y, m, train, labels);
-          s += z;
+          for (int w = 0; w < (10 * m); w++){
+               Y[w] = 0;
+          }
+          z = loading(X, Y, m, train, labels, x);
 
           for (int y = 0; y < 5; y++){
 
@@ -163,9 +199,7 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
                for (int a = 0; a < n_couches; a++){
                     update(network[a].W, network[a].b, network[a].dW, network[a].db, network[a].n_entrees, network[a].n_neurones, learning_rate);
                }
-               for (int w = 0; w < (10 * m); w++){
-                    Y[w] = 0;
-               }
+
           }
           b++;
           if (b == 100){
@@ -178,7 +212,7 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
      free(X);
      free(Y);
 
-     printf("Nombre d'images chargées :%d", (60000 / s));
+     printf("Nombre d'images chargées :%d", (60000 / z));
 
      printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix2(network[n_couches - 1].A, Y, network[n_couches - 1].n_neurones, m));
 
@@ -227,9 +261,9 @@ int main(void){
 
 
      int m = 32;
-     
-     double *X_test = malloc((784 * m) * sizeof(double));
-     double *Y_test = calloc((10 * m), sizeof(double));
+     int x = 10000;
+     double *X_test = malloc((784 * x) * sizeof(double));
+     double *Y_test = calloc((10 * x), sizeof(double));
 
      int architecture[] = {784, 32, 10};
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
@@ -238,7 +272,6 @@ int main(void){
 
      training(mlp, n_couches, m, 0.8, train, labels);
 
-     int x = 10000;
 
 
      int o = load_mnist_2(X_test, Y_test, x, test, ltest);

@@ -177,7 +177,7 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
      double *X = malloc((784 * m) * sizeof(double));
      double *Y = calloc((10 * m), sizeof(double));
      int n_iter;
-     if ((60000 % m) != 0){
+     if ((60000 % m) != 0 || (10000 % m) != 0){
           printf("Veuillez entrer une taille de paquet qui puisse diviser 60000 en entier");
           exit(1);
      }
@@ -218,9 +218,14 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
 
 }
 
-void accuracy(Couche network[], double X[], double Y[], int m, int n_couches){
+void accuracy(Couche network[], int m, int n_couches, FILE *test, FILE *ltest){
      int b = 0;
+     double *X = malloc((m * 784) * sizeof(double));
+     double *Y = calloc((m * 10), sizeof(double))
      for (int y = 0; y < (10000 / m); y++){
+          for (int w = 0; w < (m * 10); m++){
+               Y[w] = 0;
+          }
           forward_propagation(network, n_couches, X, m);
 
           int a, c;
@@ -234,6 +239,8 @@ void accuracy(Couche network[], double X[], double Y[], int m, int n_couches){
           }
      }
      printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / m) * 100);
+     free(X);
+     free(Y);
 }
 
 int main(void){
@@ -265,7 +272,6 @@ int main(void){
 
 
      int m = 32;
-     int x = 10000;
      double *X_test = malloc((784 * x) * sizeof(double));
      double *Y_test = calloc((10 * x), sizeof(double));
 
@@ -278,7 +284,7 @@ int main(void){
 
 
 
-     int o = load_mnist_2(X_test, Y_test, x, test, ltest);
+     int o = load_mnist_2(X_test, Y_test, m, test, ltest);
      printf("retour du nombre d'images chargées pour le test : %d\n", o);
      accuracy(mlp, X_test, Y_test, x, n_couches);
 

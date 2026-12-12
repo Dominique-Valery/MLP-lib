@@ -211,7 +211,7 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
 
      free(X);
 
-     printf("Nombre d'images chargées :%d", (60000 / z));
+     printf("Nombre d'images chargées :%d\n", (60000 / z));
 
      printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix2(network[n_couches - 1].A, Y, network[n_couches - 1].n_neurones, m));
      free(Y);
@@ -219,14 +219,18 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
 }
 
 void accuracy(Couche network[], double X[], double Y[], int m, int n_couches){
-     forward_propagation(network, n_couches, X, m);
-     int a, c, b = 0;
-     for (int i = 0; i < m; i++){
-          a = argmax(network[n_couches - 1].A, m, network[n_couches - 1].n_neurones, i);
-          c = argmax(Y, m, network[n_couches - 1].n_neurones, i);
+     int b = 0;
+     for (int y = 0; y < (10000 / m); y++){
+          forward_propagation(network, n_couches, X, m);
 
-          if (a == c){
-              b++;
+          int a, c;
+          for (int i = 0; i < m; i++){
+               a = argmax(network[n_couches - 1].A, m, network[n_couches - 1].n_neurones, i);
+               c = argmax(Y, m, network[n_couches - 1].n_neurones, i);
+
+               if (a == c){
+                    b++;
+               }
           }
      }
      printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / m) * 100);

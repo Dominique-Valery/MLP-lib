@@ -191,7 +191,7 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
           }
           z = loading(X, Y, m, train, labels, x);
 
-          for (int y = 0; y < 5; y++){
+          for (int y = 0; y < 4; y++){
 
                forward_propagation(network, n_couches, X, m);
                back_propagation(network, X, Y, n_couches, m);
@@ -210,11 +210,11 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
      }
 
      free(X);
-     free(Y);
 
      printf("Nombre d'images chargées :%d", (60000 / z));
 
      printf("Après %d itération, le coût final est %f\n", n_iter, loglossmatrix2(network[n_couches - 1].A, Y, network[n_couches - 1].n_neurones, m));
+     free(Y);
 
 }
 
@@ -270,7 +270,7 @@ int main(void){
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
 
-     training(mlp, n_couches, m, 0.8, train, labels);
+     training(mlp, n_couches, m, 0.5, train, labels);
 
 
 

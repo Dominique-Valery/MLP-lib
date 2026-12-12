@@ -191,7 +191,7 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
           }
           z = loading(X, Y, m, train, labels, x);
 
-          for (int y = 0; y < 10; y++){
+          for (int y = 0; y < 2; y++){
 
                forward_propagation(network, n_couches, X, m);
                back_propagation(network, X, Y, n_couches, m);

@@ -191,7 +191,7 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
           }
           z = loading(X, Y, m, train, labels, x);
 
-          for (int y = 0; y < 4; y++){
+          for (int y = 0; y < 10; y++){
 
                forward_propagation(network, n_couches, X, m);
                back_propagation(network, X, Y, n_couches, m);
@@ -221,11 +221,13 @@ void training(Couche network[], int n_couches, int m, double learning_rate, FILE
 void accuracy(Couche network[], int m, int n_couches, FILE *test, FILE *ltest){
      int b = 0;
      double *X = malloc((m * 784) * sizeof(double));
-     double *Y = calloc((m * 10), sizeof(double))
+     double *Y = calloc((m * 10), sizeof(double));
      for (int y = 0; y < (10000 / m); y++){
-          for (int w = 0; w < (m * 10); m++){
+          for (int w = 0; w < (m * 10); w++){
                Y[w] = 0;
           }
+
+          loading(X, Y, m, test, ltest, y);
           forward_propagation(network, n_couches, X, m);
 
           int a, c;
@@ -238,7 +240,7 @@ void accuracy(Couche network[], int m, int n_couches, FILE *test, FILE *ltest){
                }
           }
      }
-     printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / m) * 100);
+     printf("La précision du reseau sur ce dataset est de %.5f%% \n", ((double)b / 10000) * 100);
      free(X);
      free(Y);
 }
@@ -271,29 +273,21 @@ int main(void){
      }
 
 
-     int m = 32;
-     double *X_test = malloc((784 * x) * sizeof(double));
-     double *Y_test = calloc((10 * x), sizeof(double));
+     int m = 50;
 
-     int architecture[] = {784, 32, 10};
+     int architecture[] = {784, 160, 10};
      int n_couches = (sizeof(architecture) / sizeof(int) - 1);
      Couche mlp[n_couches];
      rempcouche(mlp, n_couches, architecture, m);
 
-     training(mlp, n_couches, m, 0.5, train, labels);
+     training(mlp, n_couches, m, 0.4, train, labels);
 
-
-
-     int o = load_mnist_2(X_test, Y_test, m, test, ltest);
-     printf("retour du nombre d'images chargées pour le test : %d\n", o);
-     accuracy(mlp, X_test, Y_test, x, n_couches);
+     accuracy(mlp, m, n_couches, test, ltest);
 
 
      liberer_couche_matrix(mlp, n_couches);
      fclose(train);
      fclose(labels);
-     free(X_test);
-     free(Y_test);
      fclose(test);
      fclose(ltest);
 
